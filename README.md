@@ -6,10 +6,44 @@ so avoid logging whole results.
 
 ## Installation
 
-From this checkout, run `npm ci` to install dependencies and build the library.
-To use it locally from another project, run `npm install /path/to/prowl_notifications_node`.
+Install [@midnite81/prowl-notifications](https://www.npmjs.com/package/@midnite81/prowl-notifications)
+in your Node.js project.
 
-## V2
+```sh
+npm install @midnite81/prowl-notifications
+```
+
+The package includes TypeScript declarations and supports both ES modules and
+CommonJS. Both module formats can use either version of the Prowl API.
+
+## Send your first notification
+
+Set `PROWL_API_KEY` in your server's environment to your Prowl API key.
+Save this example as `notify.mjs` and run `node notify.mjs` to send one
+notification using V2, the default API.
+
+```js
+import { ProwlClient } from '@midnite81/prowl-notifications';
+
+const apiKey = process.env.PROWL_API_KEY;
+if (!apiKey) {
+    throw new Error('Set PROWL_API_KEY before running this example.');
+}
+
+const client = new ProwlClient();
+const result = await client.send({
+    apiKeys: [apiKey],
+    application: 'My app',
+    event: 'Hello from Node.js',
+});
+
+console.log(result.httpStatus, result.outcome);
+```
+
+The example reads the key and passes it to `send()`. The client does not
+read environment variables itself.
+
+## V2 with TypeScript and an idempotency key
 
 ```ts
 import { ProwlClient, Priority, SendOutcome } from '@midnite81/prowl-notifications';
@@ -61,17 +95,19 @@ It returns an aggregate result with an empty recipient list. Some keys may
 be invalid even on acceptance. Where available, `rateLimitRemaining` and
 `rateLimitResetAt` (Unix seconds) describe the rate limit.
 
-## Errors and testing
+## Errors
 
 Request rejections return `httpStatus`, `errorCode` and `errorMessage`
 (the latter two may be null). Invalid input rejects with `TypeError`,
 unusable HTTP 200 responses with `InvalidResponse`, and transport failures
 propagate. Both factories and the constructor accept a custom fetch function.
 
-Run `npm test` to build and run the mocked suite without credentials.
-Run `npm pack` to build a local tarball.
+## Local development
 
-[MIT licence](LICENSE)
+From a checkout of the [GitHub repository](https://github.com/midnite81/prowl_notifications_node),
+run `npm ci` to install dependencies and build the library. Run `npm test` to
+build and run the mocked suite without credentials, or `npm pack` to build a
+local tarball.
 
 ## Publishing
 
@@ -84,3 +120,7 @@ To preview a version without publishing, select **Actions → Publish to npm
 → Run workflow** and enter the proposed tag. The preview uses the selected
 branch or tag as its source. npm trusts this repository’s `publish.yml`
 workflow through OIDC, so no npm token is stored in GitHub.
+
+## Licence
+
+[MIT licence](LICENSE)
