@@ -3,6 +3,10 @@
     "version": "1.0.0",
     "description": "Typed Prowl V2 and legacy V1 notifications for Node.js with TypeScript declarations",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/midnite81/prowl_notifications_node.git"
+    },
     "type": "commonjs",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",

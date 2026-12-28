@@ -72,3 +72,15 @@ Run `npm test` to build and run the mocked suite without credentials.
 Run `npm pack` to build a local tarball.
 
 [MIT licence](LICENSE)
+
+## Publishing
+
+Push a new version tag such as `v1.2.3` or `1.2.3` to publish the tagged
+commit to npm. GitHub Actions sets the package version from the tag in the
+runner, builds the package and runs the tests before publishing. Stable
+versions use `latest`. Prereleases such as `v1.2.3-beta.1` use `next`.
+
+To preview a version without publishing, select **Actions → Publish to npm
+→ Run workflow** and enter the proposed tag. The preview uses the selected
+branch or tag as its source. npm trusts this repository’s `publish.yml`
+workflow through OIDC, so no npm token is stored in GitHub.
