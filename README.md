@@ -116,6 +116,10 @@ commit to npm. GitHub Actions sets the package version from the tag in the
 runner, builds the package and runs the tests before publishing. Stable
 versions use `latest`. Prereleases such as `v1.2.3-beta.1` use `next`.
 
+After npm accepts the publish, the workflow creates a GitHub Release with
+generated notes and a link to the npm version. It marks prereleases accordingly
+and leaves existing GitHub Releases unchanged.
+
 To preview a version without publishing, select **Actions → Publish to npm
 → Run workflow** and enter the proposed tag. The preview uses the selected
 branch or tag as its source. npm trusts this repository’s `publish.yml`

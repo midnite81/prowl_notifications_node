@@ -57,3 +57,30 @@ jobs:
             - name: Publish package
               if: github.event_name == 'push'
               run: npm publish --access public --tag "$DIST_TAG"
+
+    release:
+        needs: publish
+        if: github.event_name == 'push'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        steps:
+            - name: Create GitHub Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  if gh release view "$TAG" >/dev/null 2>&1; then
+                      echo "Release already exists for $TAG"
+                      exit 0
+                  fi
+                  version="${TAG#v}"
+                  options=()
+                  if [[ "$version" == *-* ]]; then
+                      options+=(--prerelease)
+                  fi
+                  gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes \
+                      --notes "[View $version on npm](https://www.npmjs.com/package/@midnite81/prowl-notifications/v/$version)" \
+                      "${options[@]}"
