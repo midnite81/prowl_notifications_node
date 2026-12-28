@@ -1,0 +1,18 @@
+{
+    "name": "@midnite81/prowl-notifications",
+    "version": "0.1.0",
+    "description": "Typed Prowl V2 and legacy V1 notifications for Node.js with TypeScript declarations",
+    "license": "MIT",
+    "type": "commonjs",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": ["dist"],
+    "engines": { "node": ">=20" },
+    "scripts": {
+        "build": "tsc",
+        "test": "npm run build && node --test",
+        "prepare": "npm run build"
+    },
+    "dependencies": { "saxes": "^6.0.0" },
+    "devDependencies": { "typescript": "~5.9.3" }
+}
